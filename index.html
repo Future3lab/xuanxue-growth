@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>玄学疗愈 · 北美增长手册 · v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     MYSTIC ATLAS · 玄学疗愈流量投放手册
+     色板:  midnight × parchment × tarnished gold × oxblood × azure
+     ============================================================ */
+  :root{
+    --bg:        #0a0814;
+    --bg-1:     #11102a;
+    --bg-2:     #1a1635;
+    --panel:    #f3e9cf;
+    --panel-2:  #ece1c0;
+    --ink:      #0e0a1e;
+    --ink-2:    #2a2247;
+    --muted:    #6b6280;
+    --rule:     rgba(212,166,74,.35);
+    --rule-2:   rgba(255,255,255,.08);
+    --gold:     #c89642;
+    --gold-2:   #e6c069;
+    --crimson:  #8a3838;
+    --azure:    #5d77b8;
+    --sage:     #6f8a72;
+    --paper-tint:#fbf3df;
+    --serif-cn: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    --sans-cn:  'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+    --serif:    'Fraunces', 'Newsreader', serif;
+    --body:     'Newsreader', Georgia, serif;
+    --mono:     'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background: var(--bg);
+    color: var(--panel);
+    font-family: var(--sans-cn);
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* subtle film grain overlay */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.91  0 0 0 0 0.81  0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity:.35;mix-blend-mode: overlay;
+  }
+  ::selection{background:var(--gold);color:var(--ink)}
+  a{color:inherit}
+
+  /* ─────────────  STARFIELD HERO  ───────────── */
+  .hero{
+    position:relative;
+    min-height: 100vh;
+    padding: 28px 6vw 80px;
+    overflow:hidden;
+    isolation:isolate;
+    background:
+      radial-gradient(1100px 720px at 80% 20%, rgba(93,119,184,.18), transparent 70%),
+      radial-gradient(900px 600px at 10% 80%, rgba(200,150,66,.12), transparent 60%),
+      linear-gradient(180deg, #0a0814 0%, #110d28 70%, #0a0814 100%);
+  }
+  .stars{position:absolute;inset:0;z-index:-1;background-image:
+      radial-gradient(1px 1px at 8% 14%, #f6e9c2 99%, transparent),
+      radial-gradient(1px 1px at 22% 33%, #fbf3df 99%, transparent),
+      radial-gradient(1.4px 1.4px at 41% 11%, #fff6cf 99%, transparent),
+      radial-gradient(1px 1px at 58% 26%, #d7bf91 99%, transparent),
+      radial-gradient(1px 1px at 73% 7%, #f6e9c2 99%, transparent),
+      radial-gradient(1.2px 1.2px at 86% 22%, #fff6cf 99%, transparent),
+      radial-gradient(1px 1px at 13% 52%, #d7bf91 99%, transparent),
+      radial-gradient(1px 1px at 35% 67%, #f6e9c2 99%, transparent),
+      radial-gradient(1px 1px at 49% 81%, #fbf3df 99%, transparent),
+      radial-gradient(1.6px 1.6px at 67% 73%, #fff6cf 99%, transparent),
+      radial-gradient(1px 1px at 88% 64%, #f6e9c2 99%, transparent),
+      radial-gradient(1px 1px at 18% 88%, #d7bf91 99%, transparent),
+      radial-gradient(1px 1px at 93% 91%, #fbf3df 99%, transparent);
+  }
+  .stars::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 60% 50% at 50% 100%, rgba(10,8,20,.9), transparent 70%);
+  }
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family: var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color: rgba(243,233,207,.55);
+  }
+  .topbar .mark{display:flex;align-items:center;gap:10px}
+  .topbar .mark svg{display:block}
+  .topbar nav{display:flex;gap:28px}
+  .topbar nav a{text-decoration:none;transition:color .25s}
+  .topbar nav a:hover{color:var(--gold-2)}
+  @media (max-width:760px){.topbar nav{display:none}}
+
+  .hero-grid{
+    margin-top: 9vh;
+    display:grid;grid-template-columns: 1.15fr .85fr;gap: 7vw;
+    align-items:end;
+  }
+  @media (max-width: 980px){.hero-grid{grid-template-columns:1fr;margin-top:6vh}}
+
+  .hero h1{
+    font-family: var(--serif);
+    font-weight: 320;
+    font-size: clamp(48px, 8vw, 132px);
+    line-height: .92;
+    letter-spacing: -0.02em;
+    color: var(--panel);
+    font-variation-settings: "opsz" 144, "SOFT" 40;
+  }
+  .hero h1 .cn{
+    display:block;
+    font-family: var(--serif-cn);
+    font-weight: 500;
+    font-size: clamp(36px, 5.5vw, 86px);
+    letter-spacing: -.01em;
+    line-height: 1.02;
+    margin-top: 14px;
+    color: var(--gold-2);
+  }
+  .hero h1 em{
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--gold-2);
+    font-weight: 350;
+  }
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family: var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .kicker::before{content:"";width:38px;height:1px;background:var(--gold)}
+  .kicker::after{content:"";width:38px;height:1px;background:var(--gold)}
+
+  .hero-right{
+    border-left:1px solid var(--rule);
+    padding-left: 28px;
+    padding-bottom: 6px;
+  }
+  .hero-right .lede{
+    font-family: var(--serif);
+    font-weight: 350;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--panel);
+    margin-bottom: 28px;
+    font-variation-settings:"opsz" 36,"SOFT" 60;
+  }
+  .hero-right .lede em{font-style:italic;color:var(--gold-2)}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;border-top:1px solid var(--rule);padding-top:22px}
+  .hero-stats div{}
+  .hero-stats .v{
+    font-family: var(--serif);
+    font-size: 38px;
+    line-height:1;
+    color: var(--gold-2);
+    font-weight: 350;
+    font-variation-settings:"opsz" 96;
+  }
+  .hero-stats .l{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color: rgba(243,233,207,.6);
+    margin-top:6px;
+  }
+  .hero-meta{
+    margin-top: 64px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family: var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color: rgba(243,233,207,.5);
+    border-top:1px solid var(--rule-2);padding-top:18px;
+  }
+
+  /* ─────────────  PARCHMENT BANDS  ───────────── */
+  .band{
+    position:relative;
+    padding: 110px 6vw;
+    background:
+      linear-gradient(180deg, #f3e9cf 0%, #ece1c0 100%);
+    color: var(--ink);
+    font-family: var(--sans-cn);
+  }
+  .band.dark{background: linear-gradient(180deg,#0a0814,#11102a 60%,#0a0814);color:var(--panel)}
+  .band.dim{background: #1d1838;color:var(--panel)}
+
+  .band::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+    opacity:.35;
+  }
+
+  .section-head{
+    display:grid;grid-template-columns: 220px 1fr;gap: 60px;
+    border-bottom:1px solid currentColor;border-color: rgba(14,10,30,.2);
+    padding-bottom: 36px;
+    margin-bottom: 64px;
+  }
+  .band.dark .section-head, .band.dim .section-head{border-color: var(--rule)}
+  .section-num{
+    font-family: var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color: var(--crimson);
+  }
+  .band.dark .section-num, .band.dim .section-num{color:var(--gold-2)}
+  .section-num small{display:block;font-size:64px;line-height:1;font-family:var(--serif);font-weight:300;color:inherit;margin-top:14px;font-variation-settings:"opsz" 144}
+  .section-title{
+    font-family: var(--serif-cn);
+    font-weight:600;
+    font-size: clamp(34px,4.5vw,58px);
+    line-height: 1.05;
+    letter-spacing:-.01em;
+  }
+  .section-title em{
+    font-family: var(--serif);
+    font-weight: 320;
+    font-style: italic;
+    color: var(--crimson);
+    font-variation-settings:"opsz" 144,"SOFT" 80;
+  }
+  .band.dark .section-title em, .band.dim .section-title em{color:var(--gold-2)}
+  .section-sub{
+    margin-top:18px;font-family: var(--body);font-size:18px;line-height:1.55;
+    color: rgba(14,10,30,.7);max-width:62ch;
+  }
+  .band.dark .section-sub, .band.dim .section-sub{color:rgba(243,233,207,.72)}
+  @media (max-width: 820px){.section-head{grid-template-columns:1fr;gap:28px}}
+
+  /* ─────────────  CHANNEL MATRIX  ───────────── */
+  .matrix{
+    display:grid;grid-template-columns: repeat(4, 1fr);gap: 1px;
+    background: rgba(14,10,30,.15);
+    border:1px solid rgba(14,10,30,.15);
+  }
+  @media(max-width: 1000px){.matrix{grid-template-columns: repeat(2,1fr)}}
+  @media(max-width: 600px){.matrix{grid-template-columns: 1fr}}
+  .ch{
+    background: var(--panel);
+    padding: 32px 26px 30px;
+    display:flex;flex-direction:column;gap:14px;
+    position:relative;
+    transition: background .3s;
+  }
+  .ch:hover{background:var(--paper-tint)}
+  .ch .glyph{font-family:var(--serif);font-size:28px;color:var(--crimson);font-style:italic}
+  .ch h3{font-family:var(--serif-cn);font-size:22px;font-weight:600;line-height:1.2}
+  .ch .tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .ch p{font-family:var(--body);font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+  .ch ul{font-family:var(--sans-cn);font-size:13.5px;line-height:1.7;color:var(--ink-2);padding-left:14px}
+  .ch ul li{list-style: '◦  '}
+  .ch .nums{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;
+    margin-top: auto;border-top:1px dashed rgba(14,10,30,.25);padding-top:14px;
+    font-family:var(--mono);font-size:11.5px;
+  }
+  .ch .nums b{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--ink);display:block}
+  .ch .nums span{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;display:block;margin-top:2px}
+
+  /* ─────────────  SEO × GEO SPLIT  ───────────── */
+  .split{
+    display:grid;grid-template-columns: 1fr 1fr;gap: 0;
+    border:1px solid var(--rule);
+  }
+  @media (max-width:900px){.split{grid-template-columns:1fr}}
+  .split > div{padding: 42px 38px;}
+  .split .left{border-right:1px solid var(--rule)}
+  @media (max-width:900px){.split .left{border-right:none;border-bottom:1px solid var(--rule)}}
+  .split h3{
+    font-family:var(--serif);
+    font-size: 64px;
+    font-weight:300;
+    font-variation-settings:"opsz" 144,"SOFT" 50;
+    line-height:.95;letter-spacing:-.02em;
+    color: var(--gold-2);
+  }
+  .split h3 .cn{display:block;font-family:var(--serif-cn);font-size:22px;font-weight:500;color:var(--panel);margin-top:8px;letter-spacing:.02em}
+  .split .right h3{color:var(--azure);}
+  .split .desc{font-family:var(--body);font-size:17px;line-height:1.55;color:rgba(243,233,207,.78);margin:20px 0 28px}
+  .split table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
+  .split th{text-align:left;font-weight:400;color:var(--gold-2);letter-spacing:.12em;text-transform:uppercase;font-size:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .split td{padding:12px 8px 12px 0;border-bottom:1px dashed var(--rule-2);font-family:var(--sans-cn);color:var(--panel);font-size:13.5px;vertical-align:top}
+  .split td:first-child{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.06em;width:28%;padding-right:14px}
+
+  /* ─────────────  TRAPS GRID  ───────────── */
+  .traps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(243,233,207,.12)}
+  @media(max-width: 900px){.traps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width: 580px){.traps{grid-template-columns:1fr}}
+  .trap{background:var(--bg-2);padding:28px 26px 30px;position:relative}
+  .trap .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--crimson);text-transform:uppercase}
+  .trap h4{font-family:var(--serif-cn);font-size:19px;font-weight:600;color:var(--panel);margin:10px 0 10px;line-height:1.3}
+  .trap p{font-family:var(--body);color:rgba(243,233,207,.72);font-size:14.5px;line-height:1.55}
+  .trap .fix{display:block;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);font-family:var(--mono);font-size:11px;color:var(--gold-2);letter-spacing:.04em;line-height:1.55}
+  .trap .fix b{font-family:var(--mono);font-weight:500;color:var(--gold-2)}
+
+  /* ─────────────  CASE STUDIES  ───────────── */
+  .case{
+    border-top:1px solid rgba(14,10,30,.18);
+    padding: 56px 0;
+    display:grid;grid-template-columns: 1fr 2fr 1.4fr; gap: 50px;
+    align-items: start;
+  }
+  .case:last-child{border-bottom:1px solid rgba(14,10,30,.18)}
+  @media (max-width:980px){.case{grid-template-columns:1fr;gap:24px}}
+  .case .meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson)}
+  .case h3{
+    font-family: var(--serif);
+    font-size: clamp(42px,5vw,68px);
+    font-weight:300;
+    line-height: .95;letter-spacing:-.02em;
+    color: var(--ink);
+    margin: 8px 0 10px;
+    font-variation-settings:"opsz" 144,"SOFT" 40;
+  }
+  .case h3 em{font-style:italic;color:var(--crimson);font-variation-settings:"opsz" 144,"SOFT" 100}
+  .case .role{font-family:var(--body);font-size:15px;color:var(--muted);font-style:italic;}
+  .case .copy p{font-family:var(--body);font-size:16.5px;line-height:1.65;color:var(--ink-2);margin-bottom:14px}
+  .case .copy .quote{
+    font-family:var(--serif);font-size:21px;line-height:1.4;font-style:italic;
+    color:var(--ink);border-left:2px solid var(--crimson);padding-left:18px;margin:18px 0;
+    font-variation-settings:"opsz" 36,"SOFT" 70;
+  }
+  .case .insight{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);margin-top:18px;line-height:1.7}
+  .case .data{}
+  .case .data .row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px dashed rgba(14,10,30,.25);padding:12px 0;
+    font-family:var(--mono);font-size:12.5px;color:var(--ink-2);
+  }
+  .case .data .row b{font-family:var(--serif);font-size:21px;font-weight:400;color:var(--ink);font-variation-settings:"opsz" 36}
+  .case .data .lbl{letter-spacing:.08em;text-transform:uppercase;font-size:10.5px;color:var(--muted)}
+
+  /* ─────────────  CALCULATOR  ───────────── */
+  .calc-shell{
+    background:#15102a;
+    border:1px solid var(--rule);
+    border-radius:0;
+    overflow:hidden;
+    box-shadow: 0 40px 120px -40px rgba(0,0,0,.6);
+  }
+  .calc-head{
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--rule);
+    display:flex;justify-content:space-between;align-items:center;
+    background: linear-gradient(180deg,rgba(212,166,74,.06),transparent);
+  }
+  .calc-head .t{font-family:var(--serif-cn);font-size:20px;font-weight:600;color:var(--panel)}
+  .calc-head .t small{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold);margin-left:14px;text-transform:uppercase}
+  .scen-tabs{display:flex;gap:6px}
+  .scen-tabs button{
+    appearance:none;background:transparent;border:1px solid var(--rule);
+    color: rgba(243,233,207,.75);
+    padding:8px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;cursor:pointer;transition:.2s;
+  }
+  .scen-tabs button:hover{color:var(--gold-2)}
+  .scen-tabs button.active{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+  .calc-body{display:grid;grid-template-columns: 1.1fr 1.4fr;}
+  @media(max-width:1000px){.calc-body{grid-template-columns:1fr}}
+  .calc-inputs{padding:32px;border-right:1px solid var(--rule)}
+  @media(max-width:1000px){.calc-inputs{border-right:none;border-bottom:1px solid var(--rule)}}
+  .calc-out{padding:32px;background:#1a1635}
+
+  .grp-title{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold-2);text-transform:uppercase;margin: 4px 0 14px;display:flex;justify-content:space-between;align-items:center}
+  .grp-title:not(:first-child){margin-top: 26px}
+  .grp-title span{flex:1;height:1px;background:var(--rule-2);margin-left:14px}
+
+  .field{display:grid;grid-template-columns: 1fr 110px;gap:18px;align-items:center;padding: 10px 0;border-bottom:1px dashed var(--rule-2)}
+  .field:last-child{border-bottom:none}
+  .field label{font-family:var(--sans-cn);font-size:13.5px;color:var(--panel)}
+  .field label small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+  .field input{
+    appearance:none;background:transparent;border:none;
+    border-bottom:1px solid var(--rule);
+    color:var(--gold-2);text-align:right;
+    font-family:var(--mono);font-size:16px;font-weight:500;
+    padding:6px 4px;width:100%;outline:none;transition:.2s;
+  }
+  .field input:focus{border-bottom-color:var(--gold-2)}
+  .field .suf{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+  .field-wrap{position:relative;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+
+  .out-grid{display:grid;grid-template-columns:1fr 1fr;gap: 22px 28px;margin-bottom:24px}
+  .out{padding-bottom:18px;border-bottom:1px solid var(--rule-2)}
+  .out .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,233,207,.55)}
+  .out .v{font-family:var(--serif);font-size: clamp(32px, 4.6vw, 50px);font-weight:300;line-height:1;color:var(--panel);margin-top:8px;font-variation-settings:"opsz" 144,"SOFT" 30;letter-spacing:-.01em}
+  .out .v.green{color:var(--sage)}
+  .out .v.red{color:#d97474}
+  .out .v.gold{color:var(--gold-2)}
+  .out .sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.06em}
+
+  .verdict{
+    margin-top: 14px;
+    padding: 22px 24px;
+    background: rgba(212,166,74,.06);
+    border-left: 3px solid var(--gold);
+    font-family:var(--sans-cn);font-size:14.5px;line-height:1.6;color:var(--panel);
+  }
+  .verdict b{color:var(--gold-2);font-weight:600}
+  .verdict.bad{background:rgba(217,116,116,.08);border-left-color:#d97474}
+  .verdict.bad b{color:#e88e8e}
+  .verdict.good{background:rgba(111,138,114,.1);border-left-color:var(--sage)}
+  .verdict.good b{color:#a8c2ab}
+
+  /* funnel chart */
+  .funnel{margin-top:30px;border-top:1px solid var(--rule);padding-top:24px}
+  .funnel h4{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold-2);text-transform:uppercase;margin-bottom:14px}
+  .fbar{display:grid;grid-template-columns: 130px 1fr 110px;gap:14px;align-items:center;margin:6px 0;font-family:var(--mono);font-size:12px;color:var(--panel)}
+  .fbar .label{color:rgba(243,233,207,.78);font-family:var(--sans-cn);font-size:13px}
+  .fbar .bar{height:18px;background:linear-gradient(90deg,var(--gold) 0%,var(--crimson) 100%);position:relative}
+  .fbar .v{text-align:right;font-family:var(--mono);font-size:13.5px;color:var(--gold-2)}
+
+  /* ─────────────  ROADMAP TIMELINE ───────────── */
+  .roadmap{display:grid;grid-template-columns: repeat(3,1fr);gap: 0;border:1px solid rgba(14,10,30,.2);}
+  @media (max-width:900px){.roadmap{grid-template-columns:1fr}}
+  .phase{padding: 36px 32px;border-right:1px solid rgba(14,10,30,.15);background:var(--panel);position:relative}
+  .phase:last-child{border-right:none}
+  @media (max-width:900px){.phase{border-right:none;border-bottom:1px solid rgba(14,10,30,.15)}}
+  .phase .ph{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson)}
+  .phase h3{font-family:var(--serif-cn);font-size:26px;font-weight:600;margin:6px 0 6px;color:var(--ink)}
+  .phase .days{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;margin-bottom:18px}
+  .phase ul{padding-left:0;list-style:none}
+  .phase li{
+    font-family:var(--body);font-size:15px;line-height:1.55;color:var(--ink-2);
+    padding:9px 0 9px 22px;border-bottom:1px dashed rgba(14,10,30,.18);position:relative;
+  }
+  .phase li:last-child{border-bottom:none}
+  .phase li::before{
+    content:"";position:absolute;left:0;top:18px;width:10px;height:1px;background:var(--crimson);
+  }
+  .phase .budget{
+    margin-top:18px;padding-top:14px;border-top:1px solid rgba(14,10,30,.15);
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-2)
+  }
+  .phase .budget b{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--ink);display:block;margin-top:4px;font-variation-settings:"opsz" 96}
+
+  /* ─────────────  FOOTER  ───────────── */
+  footer{
+    padding: 60px 6vw 40px;
+    background:#0a0814;color:rgba(243,233,207,.65);
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    border-top:1px solid var(--rule-2);
+  }
+  footer .row{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+  footer .big{
+    font-family: var(--serif);
+    font-size: clamp(54px, 7vw, 110px);
+    line-height:.9;letter-spacing:-.03em;
+    color: var(--panel);font-weight:300;
+    font-variation-settings:"opsz" 144,"SOFT" 80;
+    text-transform:none;
+  }
+  footer .big em{font-style:italic;color:var(--gold-2)}
+  footer .note{max-width: 38ch;font-family:var(--sans-cn);font-size:12.5px;text-transform:none;letter-spacing:.02em;line-height:1.55;color:rgba(243,233,207,.55)}
+
+  /* utility */
+  .container{max-width: 1300px;margin: 0 auto}
+  .reveal{opacity:0;transform: translateY(20px);animation: rise .9s cubic-bezier(.16,.84,.3,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .reveal.d1{animation-delay:.1s}
+  .reveal.d2{animation-delay:.25s}
+  .reveal.d3{animation-delay:.4s}
+  .reveal.d4{animation-delay:.55s}
+
+  /* ── KOL & MIX SIMULATORS ── */
+  .mix-row{
+    display:grid;grid-template-columns: 1.1fr .6fr .6fr .6fr .8fr .8fr;
+    align-items:center;gap:14px;
+    padding: 14px 0;border-bottom:1px dashed var(--rule-2);
+    font-family:var(--mono);font-size:12.5px;color:var(--panel);
+  }
+  .mix-row.head{border-bottom:1px solid var(--rule);color:var(--gold-2);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:10px}
+  .mix-row .ch-name{font-family:var(--sans-cn);font-size:14px;color:var(--panel);display:flex;align-items:center;gap:10px}
+  .mix-row .ch-name .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .mix-row .ch-name .meta-c{background:#4267B2}
+  .mix-row .ch-name .tt-c{background:#FE2C55}
+  .mix-row .ch-name .gg-c{background:#34A853}
+  .mix-row .ch-name .as-c{background:#A2AAAD}
+  .mix-row .ch-name .micro-c{background:var(--sage)}
+  .mix-row .ch-name .mid-c{background:var(--gold)}
+  .mix-row .ch-name .mega-c{background:var(--crimson)}
+  .mix-row input[type=number]{
+    appearance:none;background:transparent;border:none;
+    border-bottom:1px solid var(--rule-2);
+    color:var(--gold-2);text-align:right;font-family:var(--mono);
+    font-size:13.5px;padding:4px 2px;width:100%;outline:none;
+  }
+  .mix-row input:focus{border-bottom-color:var(--gold-2)}
+  .mix-row .v{text-align:right;color:var(--panel);font-size:13.5px}
+  .mix-row .v.gold{color:var(--gold-2)}
+  .mix-row .v.red{color:#e88e8e}
+  .mix-row .v.green{color:#a8c2ab}
+
+  @media (max-width:800px){
+    .mix-row{grid-template-columns:1fr 1fr;font-size:12px}
+    .mix-row.head{display:none}
+    .mix-row > div::before{content:attr(data-l);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
+  }
+
+  .mix-total{
+    display:grid;grid-template-columns: repeat(4, 1fr);gap: 18px;
+    margin-top:24px;padding-top:24px;border-top:1px solid var(--rule);
+  }
+  @media (max-width:760px){.mix-total{grid-template-columns:repeat(2,1fr)}}
+
+  /* stacked horizontal bar for budget allocation */
+  .stack-bar{
+    height: 30px;display:flex;width:100%;
+    border:1px solid var(--rule);overflow:hidden;
+    margin: 18px 0 24px;
+  }
+  .stack-bar > div{
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px;color:var(--ink);
+    transition: flex .25s;font-weight:500;letter-spacing:.04em;
+  }
+
+  .lock-warn{
+    margin-top:14px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    color:var(--muted);
+  }
+
+  /* astrological glyphs */
+  .glyph-sun{font-family:var(--serif);font-style:italic;color:var(--gold-2)}
+  .ornament{display:flex;align-items:center;gap:18px;margin: 80px auto 0;justify-content:center;opacity:.5}
+  .ornament span{font-family:var(--serif);font-style:italic;font-size:32px;color:var(--gold-2)}
+  .ornament hr{flex:1;max-width:140px;border:none;border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="stars"></div>
+
+  <header class="topbar">
+    <div class="mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="#c89642" stroke-width="1"/>
+        <circle cx="12" cy="12" r="1.6" fill="#c89642"/>
+        <path d="M12 3v18M3 12h18" stroke="#c89642" stroke-width=".5"/>
+      </svg>
+      <span>Mystic Atlas · v1.0</span>
+    </div>
+    <nav>
+      <a href="#channels">渠道</a>
+      <a href="#seo-geo">SEO·GEO</a>
+      <a href="#traps">坑</a>
+      <a href="#cases">案例</a>
+      <a href="#calc">测算器</a>
+      <a href="#kol">KOL</a>
+      <a href="#mix">渠道组合</a>
+      <a href="#roadmap">90天</a>
+    </nav>
+    <div>2026 · 北美 · CN-EN</div>
+  </header>
+
+  <div class="hero-grid">
+    <div>
+      <div class="kicker reveal">玄学疗愈 · 北美增长手册</div>
+      <h1 class="reveal d1">
+        <span style="display:block">Selling the</span>
+        <em style="display:block">unseen</em>
+        <span style="display:block">to skeptics.</span>
+        <span class="cn">把看不见的<br/>卖给理性的人</span>
+      </h1>
+    </div>
+
+    <div class="hero-right reveal d2">
+      <p class="lede">
+        一份给独立创业者的 <em>C 端流量投放</em> 实战图谱 ——
+        渠道全景、AI 时代的 SEO 与 GEO、12 个真实的坑、5 个北美增长样本，
+        以及为你的玄学疗愈站点定制的<em>可交互成本/收益测算器</em>。
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="v">$4.4B</div>
+          <div class="l">U.S. spirituality market · 2024</div>
+        </div>
+        <div>
+          <div class="v">29%</div>
+          <div class="l">美国 18-29 岁每周看星座</div>
+        </div>
+        <div>
+          <div class="v">$0.50–4</div>
+          <div class="l">Tarot / Astro 类 Google CPC</div>
+        </div>
+        <div>
+          <div class="v">3 : 1</div>
+          <div class="l">健康订阅类 LTV/CAC 红线</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-meta">
+    <span>下一段 · 流量全景 ↓</span>
+    <span>数据口径 · Q4 2025 综合公开来源</span>
+  </div>
+</section>
+
+
+<!-- ════════════════ 01 · 渠道全景 ════════════════ -->
+<section class="band" id="channels">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 01<small>♁</small></div>
+      <div>
+        <h2 class="section-title">C 端流量的 <em>四象限</em></h2>
+        <p class="section-sub">
+          所有 C 端品牌的获客都落在四个象限里：付费、自然、自有、红人。
+          没有"最优渠道"，只有"匹配阶段的渠道组合"。
+          玄学疗愈是<strong>高情感、低决策门槛、强分享性</strong>品类 ——
+          这意味着 TikTok 与 Reddit 比 Google Search 更早出量，但 Search 决定上限。
+        </p>
+      </div>
+    </div>
+
+    <div class="matrix">
+      <!-- PAID -->
+      <div class="ch">
+        <div class="glyph">P</div>
+        <div class="tag">Paid · 付费</div>
+        <h3>买流量</h3>
+        <p>把钱换成曝光。可控、可放大、可关停，但 CAC 永远跑赢不了产品上限。</p>
+        <ul>
+          <li>Meta（IG / FB）— 北美 30 岁以上女性主战场</li>
+          <li>TikTok Ads — 25 岁以下 + Spark Ads</li>
+          <li>Google Search — 解决意图明确的需求</li>
+          <li>Apple Search Ads — App 类必投</li>
+          <li>Reddit Ads — 小众但忠诚</li>
+        </ul>
+        <div class="nums">
+          <div><b>$12–18</b><span>Meta CPM US</span></div>
+          <div><b>$1.5–4</b><span>Google CPC · spiritual</span></div>
+          <div><b>$2–6</b><span>App CPI</span></div>
+          <div><b>0–72h</b><span>起量速度</span></div>
+        </div>
+      </div>
+
+      <!-- EARNED -->
+      <div class="ch">
+        <div class="glyph">E</div>
+        <div class="tag">Earned · 自然</div>
+        <h3>赚流量</h3>
+        <p>用内容和口碑换流量。慢，但是<strong>边际成本趋零</strong>，构成业务的护城河。</p>
+        <ul>
+          <li>SEO — Google / Bing 长尾词</li>
+          <li>GEO — ChatGPT / Perplexity / Gemini 被引用</li>
+          <li>TikTok / YT Shorts 原生内容</li>
+          <li>Reddit / Discord 社区渗透</li>
+          <li>PR、播客、行业榜单（Product Hunt）</li>
+        </ul>
+        <div class="nums">
+          <div><b>3–9 月</b><span>SEO 起量周期</span></div>
+          <div><b>$0–8</b><span>边际 CAC</span></div>
+          <div><b>10–40%</b><span>顶部品牌流量占比</span></div>
+          <div><b>L</b><span>护城河强度</span></div>
+        </div>
+      </div>
+
+      <!-- OWNED -->
+      <div class="ch">
+        <div class="glyph">O</div>
+        <div class="tag">Owned · 自有</div>
+        <h3>留流量</h3>
+        <p>把"获客"变成"留客"。<strong>真正决定 LTV 的部分</strong>。漏桶不修，烧多少钱都补不满。</p>
+        <ul>
+          <li>Email（Klaviyo / Customer.io）</li>
+          <li>Push 通知（Co-Star 范本）</li>
+          <li>App 内 streak / 推送 / 个性化</li>
+          <li>会员体系、生日礼包、推荐返利</li>
+          <li>Owned 内容（YouTube 主频道、Blog）</li>
+        </ul>
+        <div class="nums">
+          <div><b>20–35%</b><span>Email 收入占比 · 优秀 DTC</span></div>
+          <div><b>15–25%</b><span>D7 retention 健康线</span></div>
+          <div><b>~$0</b><span>边际触达成本</span></div>
+          <div><b>H</b><span>对 LTV 的杠杆</span></div>
+        </div>
+      </div>
+
+      <!-- INFLUENCER -->
+      <div class="ch">
+        <div class="glyph">I</div>
+        <div class="tag">Influencer · 红人</div>
+        <h3>借流量</h3>
+        <p>把信任租给你。<strong>玄学品类最有效的冷启动方式</strong>，因为信任比定价更重要。</p>
+        <ul>
+          <li>Micro（10K–100K）— UGC 性价比之王</li>
+          <li>Mid（100K–1M）— 高 ROI 主力</li>
+          <li>Mega — 品牌资产，看场景</li>
+          <li>Affiliate / Rev share — 与读卡师共生</li>
+          <li>TikTok Creator Marketplace</li>
+        </ul>
+        <div class="nums">
+          <div><b>$50–800</b><span>Micro 单条 · spiritual</span></div>
+          <div><b>$2–5</b><span>实际 CPM 优秀线</span></div>
+          <div><b>3–10x</b><span>UGC 二次素材 ROAS</span></div>
+          <div><b>1–4 周</b><span>起效速度</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament"><hr/><span>✶</span><hr/></div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ 02 · SEO × GEO ════════════════ -->
+<section class="band dark" id="seo-geo">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 02<small>♆</small></div>
+      <div>
+        <h2 class="section-title">SEO 仍是地基，<em>GEO</em> 是新机会</h2>
+        <p class="section-sub">
+          2025 起，北美用户问"今天的星座运势怎么样"的入口正在分流：
+          Google 仍占主流，但 ChatGPT、Perplexity、Gemini、Apple Intelligence 在 18-35 岁人群里已经接管了"探索性问询"。
+          这是一个<strong>窗口期</strong>—— GEO 还没有红海，先到先得。
+        </p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="left">
+        <h3>SEO<span class="cn">关键词 × 蓝链</span></h3>
+        <p class="desc">
+          目标：在搜索结果页（SERP）中获得排名。
+          这是一场<strong>关键词覆盖 × 权威建设</strong>的长跑。
+        </p>
+        <table>
+          <tr><th>维度</th><th>玄学疗愈的打法</th></tr>
+          <tr><td>意图</td><td>"tarot reading online free" / "today's horoscope cancer"</td></tr>
+          <tr><td>长尾</td><td>"why does my partner pull away ⋯ astrology" 类问题型长尾</td></tr>
+          <tr><td>结构</td><td>每个星座 / 塔罗牌做独立 hub，每页 3000+ 字，含 FAQ</td></tr>
+          <tr><td>权威</td><td>HARO、ExpertSource、媒体引述（mindbodygreen、Bustle）</td></tr>
+          <tr><td>技术</td><td>Core Web Vitals 优化、Hreflang、Sitemap、Schema</td></tr>
+          <tr><td>护城河</td><td>每月 1000+ 篇 UGC reading 反哺 SEO（aggregator 模式）</td></tr>
+          <tr><td>周期</td><td>3–9 个月起量；12 个月达到稳定流量</td></tr>
+          <tr><td>测量</td><td>GSC 曝光/CTR/位置、自然流量、自然转化</td></tr>
+        </table>
+      </div>
+
+      <div class="right">
+        <h3>GEO<span class="cn">实体 × 被引用</span></h3>
+        <p class="desc">
+          目标：让生成式 AI 在回答用户问题时<strong>直接引用 / 提及你的品牌</strong>。
+          这不是 SEO 的替代品，而是 SEO 的<strong>新分发层</strong>。
+        </p>
+        <table>
+          <tr><th>维度</th><th>玄学疗愈的打法</th></tr>
+          <tr><td>意图</td><td>"recommend me an astrology app I can trust" — 推荐型问询</td></tr>
+          <tr><td>关键</td><td>被 LLM 训练源（Reddit、Quora、Wiki、独立博客）反复提到</td></tr>
+          <tr><td>内容</td><td>独家数据、专家观点、清晰 Q&A 块、可直接被复述的论断</td></tr>
+          <tr><td>分发</td><td>Reddit r/astrology、r/tarot 顶 / Quora 高赞答案 / Wikipedia 引用</td></tr>
+          <tr><td>结构</td><td>JSON-LD: Organization, FAQPage, HowTo, Review</td></tr>
+          <tr><td>护城河</td><td>建立"<em>Name + Category</em>"绑定（如：Co-Star = personalized astrology）</td></tr>
+          <tr><td>周期</td><td>2–6 个月可在 Perplexity 看到引用，更快于 Google</td></tr>
+          <tr><td>测量</td><td>ChatGPT/Perplexity 提及率（人工 + Profound / Otterly 工具）</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="ornament"><hr/><span>☉</span><hr/></div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ 03 · 12 个坑 ════════════════ -->
+<section class="band dim" id="traps">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 03<small>♂</small></div>
+      <div>
+        <h2 class="section-title">十二个真实的 <em>坑</em></h2>
+        <p class="section-sub">
+          每一个都是真实公司花过钱、踩过的坑。
+          特别是把国内 C 端套路<strong>直接搬运到北美</strong>的团队，前 6 个月会全部踩中。
+        </p>
+      </div>
+    </div>
+
+    <div class="traps">
+      <div class="trap">
+        <span class="n">坑 01</span>
+        <h4>用国内打法做北美投放</h4>
+        <p>"扫码加微信领免费塔罗"在北美等于<strong>负转化</strong>。北美 C 端不信加私域、不留电话号、对"福利"高度警惕。</p>
+        <div class="fix"><b>修复 →</b>用 email magnet + 一封自动化欢迎序列，绝不要让用户加微信。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 02</span>
+        <h4>落地页的"中式审美"</h4>
+        <p>大红横幅、闪烁标签、堆砌的"认证"图标 —— 北美用户的<strong>信任度直接归零</strong>。</p>
+        <div class="fix"><b>修复 →</b>找一位北美 design partner 把 LP 重做一遍，参照 Sanctuary / Pattern / Co-Star。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 03</span>
+        <h4>忽视合规：HIPAA / GDPR / CCPA / 心理健康声明</h4>
+        <p>玄学疗愈极易被归到 "mental wellness"，平台审核敏感。Meta / Google 经常因"承诺治疗效果"封号。</p>
+        <div class="fix"><b>修复 →</b>所有素材避免"治愈 / 缓解抑郁"等承诺词，明示"娱乐目的 + 寻求专业帮助"免责声明。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 04</span>
+        <h4>没有归因，投放是黑盒</h4>
+        <p>iOS 14.5 之后 Meta 数据已严重失真。靠 "Manager 后台 ROAS" 做决策的人，都在烧虚假效果。</p>
+        <div class="fix"><b>修复 →</b>装 GA4 + Mixpanel/PostHog + 服务端 CAPI + 后置 self-reported attribution（问"你从哪里听说的"）。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 05</span>
+        <h4>只看 CPC，不看 LTV</h4>
+        <p>$0.5 CPC 的渠道往往带来留存 0 的羊毛用户。<strong>真正的指标是 LTV / CAC ≥ 3</strong>，否则越投越亏。</p>
+        <div class="fix"><b>修复 →</b>分渠道追 D7 / D30 / D90 retention，淘汰留存差的渠道。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 06</span>
+        <h4>一上来全渠道铺开</h4>
+        <p>"Meta + Google + TikTok + 红人一起上"是新手最常见错误。每个渠道都没跑到统计显著就被关停。</p>
+        <div class="fix"><b>修复 →</b>第一阶段只跑 1 个主渠道 + 1 个辅助渠道，做到 PMF + 稳定 CAC 再扩。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 07</span>
+        <h4>PMF 前就放量</h4>
+        <p>D7 retention &lt; 15% 时增加预算，等于把漏桶变大。北美 spiritual 类 D7 健康线在 20–30%。</p>
+        <div class="fix"><b>修复 →</b>把月预算的 70% 用于产品 / 内容 / 用户访谈，30% 测投放，直到 D7 ≥ 20%。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 08</span>
+        <h4>内容只翻译，不本地化</h4>
+        <p>"chinese metaphysics" 在北美没人搜。把"紫微斗数"硬翻 = 0 搜索量。要找当地<strong>同义需求</strong>。</p>
+        <div class="fix"><b>修复 →</b>映射到 birth chart / synastry / human design / shadow work / inner child 等已有需求池。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 09</span>
+        <h4>App 上架后不做 ASO</h4>
+        <p>App Store 70% 流量是搜索来的。不做 ASO = 把这 70% 直接送给竞品。</p>
+        <div class="fix"><b>修复 →</b>用 AppTweak / SensorTower 选词，每月迭代 ASO，配合 Apple Search Ads 投广。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 10</span>
+        <h4>没有 retention loop</h4>
+        <p>玄学疗愈天然有"每日运势"这个高频 hook。<strong>不做日推 = 浪费品类红利</strong>。</p>
+        <div class="fix"><b>修复 →</b>每日个性化 push（含星象事件）+ 每周邮件 + 重要节点（生日 / 水逆）触发。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 11</span>
+        <h4>忽视社区</h4>
+        <p>Reddit r/astrology（200 万）、r/tarot（100 万）、Discord、TikTok 评论区 —— 这些是<strong>免费的洞察金矿</strong> + GEO 关键源。</p>
+        <div class="fix"><b>修复 →</b>每周用真名（不是品牌号）回答 5 个高赞问题，长期建立 KOL 身份。</div>
+      </div>
+      <div class="trap">
+        <span class="n">坑 12</span>
+        <h4>只投不创作，没有 UGC 引擎</h4>
+        <p>北美 TikTok 上 1 条 hit creator UGC 等于 30 条品牌广告。没有 UGC 持续供给，TikTok Ads 永远跑不动。</p>
+        <div class="fix"><b>修复 →</b>每月签约 5–10 位 micro creator（$200/条），授权二次剪辑用于 Spark Ads。</div>
+      </div>
+    </div>
+
+    <div class="ornament"><hr/><span>♅</span><hr/></div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ 04 · 案例 ════════════════ -->
+<section class="band" id="cases">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 04<small>☿</small></div>
+      <div>
+        <h2 class="section-title">五个 <em>北美增长样本</em></h2>
+        <p class="section-sub">
+          每一个都是公开数据可验证的真实案例。我们关心的不是它们"做了什么"，而是它们的<strong>增长引擎结构</strong> —— 可以被复用的部分。
+        </p>
+      </div>
+    </div>
+
+    <!-- CO-STAR -->
+    <div class="case">
+      <div>
+        <div class="meta">Case · 01</div>
+        <h3><em>Co–Star</em></h3>
+        <div class="role">个性化占星 App · iOS / Android</div>
+      </div>
+      <div class="copy">
+        <p>
+          2017 年三个艺术圈朋友做的 App，靠 NASA 天体数据 + GPT-2 时代的语言模型生成"<strong>说人话又有点 mean</strong>"的每日运势。
+          前两年<strong>没有投过一分钱广告</strong>，全靠"截图分享"在 Twitter / iMessage 上病毒裂变。
+        </p>
+        <p class="quote">
+          "The voice was the moat. People didn't share the readings because they were accurate — they shared because they were quotable."
+        </p>
+        <p class="insight">
+          关键洞察 · 用<strong>风格</strong>而非"准确性"做差异化；推送即媒体；让用户成为分发节点。
+        </p>
+      </div>
+      <div class="data">
+        <div class="row"><span class="lbl">下载量</span><b>20M+</b></div>
+        <div class="row"><span class="lbl">DAU 峰值</span><b>1.5M</b></div>
+        <div class="row"><span class="lbl">前 2 年广告预算</span><b>$0</b></div>
+        <div class="row"><span class="lbl">主要分发渠道</span><b>截图 + 推送</b></div>
+        <div class="row"><span class="lbl">变现模型</span><b>付费 add-on / Plus 订阅</b></div>
+        <div class="row"><span class="lbl">融资</span><b>$20M+</b></div>
+      </div>
+    </div>
+
+    <!-- CALM -->
+    <div class="case">
+      <div>
+        <div class="meta">Case · 02</div>
+        <h3><em>Calm</em></h3>
+        <div class="role">冥想 / 睡眠故事 · 订阅 App</div>
+      </div>
+      <div class="copy">
+        <p>
+          $300M+ ARR 的鼻祖型品牌。早期靠 SEO（"how to meditate"）+ 名人故事（Matthew McConaughey 睡前故事）做<strong>品牌 PR</strong>，把"冥想"这个品类的搜索流量收割了 90%。
+        </p>
+        <p class="quote">
+          "Brand is the only durable CAC advantage in a category with infinite copycats."
+        </p>
+        <p class="insight">
+          关键洞察 · <strong>品类即品牌</strong>。当人们直接搜你的名字 + 品类词时，你就赢了。
+        </p>
+      </div>
+      <div class="data">
+        <div class="row"><span class="lbl">ARR</span><b>$300M+</b></div>
+        <div class="row"><span class="lbl">付费用户</span><b>4M+</b></div>
+        <div class="row"><span class="lbl">订阅价</span><b>$69.99 / 年</b></div>
+        <div class="row"><span class="lbl">免费→付费转化</span><b>~4%</b></div>
+        <div class="row"><span class="lbl">主要渠道</span><b>SEO + Brand PR + Apple feature</b></div>
+        <div class="row"><span class="lbl">App Store 评分</span><b>4.8</b></div>
+      </div>
+    </div>
+
+    <!-- CAL AI -->
+    <div class="case">
+      <div>
+        <div class="meta">Case · 03</div>
+        <h3><em>Cal&nbsp;AI</em></h3>
+        <div class="role">拍照识别卡路里 · 高中生团队</div>
+      </div>
+      <div class="copy">
+        <p>
+          2024 年底一个 17 岁高中生在 TikTok 用<strong>纯 UGC + 学生达人</strong>把一款拍照测卡路里 App 做到 $30M+ ARR。
+          完全没碰传统 Meta / Google，把全部预算（每月数十万美元）压在 200+ TikTok 学生 creator 身上。
+        </p>
+        <p class="quote">
+          "We picked a creator before we picked an ad agency. The creator is the agency."
+        </p>
+        <p class="insight">
+          关键洞察 · <strong>Creator-led growth</strong>，不再走广告代理。每个 creator = 一个独立投放团队。
+        </p>
+      </div>
+      <div class="data">
+        <div class="row"><span class="lbl">ARR · 一年内</span><b>$30M+</b></div>
+        <div class="row"><span class="lbl">主要渠道</span><b>TikTok creator UGC</b></div>
+        <div class="row"><span class="lbl">合作 creator 数</span><b>200+</b></div>
+        <div class="row"><span class="lbl">月广告预算</span><b>$300K–500K</b></div>
+        <div class="row"><span class="lbl">创始团队规模</span><b>5 人</b></div>
+        <div class="row"><span class="lbl">变现</span><b>$10/月订阅</b></div>
+      </div>
+    </div>
+
+    <!-- PATTERN -->
+    <div class="case">
+      <div>
+        <div class="meta">Case · 04</div>
+        <h3><em>The&nbsp;Pattern</em></h3>
+        <div class="role">深度人格占星 · 订阅 App</div>
+      </div>
+      <div class="copy">
+        <p>
+          2019 年因为 Channing Tatum 在 Instagram 发了一条"WTF is THE PATTERN"，App 一天内冲上美区总榜第 7。
+          典型的<strong>名人意外裂变</strong>样本，但能接住流量的是它扎实的<strong>ASO + 订阅留存机制</strong>。
+        </p>
+        <p class="quote">
+          "Virality is a moment; retention is a business."
+        </p>
+        <p class="insight">
+          关键洞察 · 不要为了爆点做产品，但要为爆点准备产品。<strong>ASO + onboarding 是抓接住病毒流量的两只手</strong>。
+        </p>
+      </div>
+      <div class="data">
+        <div class="row"><span class="lbl">DAU 峰值</span><b>500K+</b></div>
+        <div class="row"><span class="lbl">App Store 排名峰值</span><b>美区总榜 #7</b></div>
+        <div class="row"><span class="lbl">订阅价</span><b>$9.99/月 · $59.99/年</b></div>
+        <div class="row"><span class="lbl">病毒事件</span><b>Channing Tatum IG 帖</b></div>
+        <div class="row"><span class="lbl">主要持续渠道</span><b>ASO + Apple Search Ads</b></div>
+        <div class="row"><span class="lbl">融资</span><b>$10M+</b></div>
+      </div>
+    </div>
+
+    <!-- SANCTUARY -->
+    <div class="case">
+      <div>
+        <div class="meta">Case · 05</div>
+        <h3><em>Sanctuary</em></h3>
+        <div class="role">实时塔罗 / 占星 marketplace</div>
+      </div>
+      <div class="copy">
+        <p>
+          采用<strong>双边市场</strong>模型 ——
+          一边是几千名 vetted 读卡师 / 占星师，一边是付费用户。每次咨询 $4.99–29.99，平台抽 50%。
+          冷启动靠在 Instagram / TikTok 上和读卡师 KOL 做 rev share。
+        </p>
+        <p class="quote">
+          "We don't sell readings. We sell trust at scale."
+        </p>
+        <p class="insight">
+          关键洞察 · <strong>把读卡师变成 affiliate</strong>，他们既是供给方又是分销节点。
+        </p>
+      </div>
+      <div class="data">
+        <div class="row"><span class="lbl">融资</span><b>$7M</b></div>
+        <div class="row"><span class="lbl">客单价</span><b>$15–80</b></div>
+        <div class="row"><span class="lbl">读卡师数量</span><b>1000+</b></div>
+        <div class="row"><span class="lbl">抽成</span><b>50%</b></div>
+        <div class="row"><span class="lbl">主要渠道</span><b>读卡师 KOL + IG / TikTok</b></div>
+        <div class="row"><span class="lbl">模型</span><b>双边 marketplace</b></div>
+      </div>
+    </div>
+
+    <div class="ornament"><hr/><span>♀</span><hr/></div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ 05 · 测算器 ════════════════ -->
+<section class="band dark" id="calc">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 05<small>♃</small></div>
+      <div>
+        <h2 class="section-title">你的 <em>玄学疗愈站点</em> 测算器</h2>
+        <p class="section-sub">
+          基于真实北美 spiritual 类基准。
+          切换"<strong>保守 / 基准 / 激进</strong>" 三种渠道组合，调整你的产品参数，
+          立即看到月度预算、CAC、LTV/CAC、回本周期 与<strong>结论性建议</strong>。
+        </p>
+      </div>
+    </div>
+
+    <div class="calc-shell">
+      <div class="calc-head">
+        <div class="t">玄学疗愈 · 北美增长测算器 <small>v1 · USD</small></div>
+        <div class="scen-tabs">
+          <button data-scen="conservative" class="active">保守</button>
+          <button data-scen="base">基准</button>
+          <button data-scen="aggressive">激进</button>
+        </div>
+      </div>
+
+      <div class="calc-body">
+        <!-- INPUTS -->
+        <div class="calc-inputs">
+
+          <div class="grp-title">产品 <span></span></div>
+          <div class="field">
+            <label>订阅价 (月)<small>monthly subscription price</small></label>
+            <div class="field-wrap">$<input type="number" id="price" value="14.99" step="0.01">
+              <span class="suf">/mo</span></div>
+          </div>
+          <div class="field">
+            <label>毛利率<small>after Apple/Stripe + delivery cost</small></label>
+            <div class="field-wrap"><input type="number" id="margin" value="75" step="1"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>月流失率<small>monthly churn — 健康 5–10%</small></label>
+            <div class="field-wrap"><input type="number" id="churn" value="8" step="0.5"><span class="suf">%</span></div>
+          </div>
+
+          <div class="grp-title">漏斗 <span></span></div>
+          <div class="field">
+            <label>落地页→注册<small>signup conversion</small></label>
+            <div class="field-wrap"><input type="number" id="lp2sign" value="10" step="0.5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>注册→付费<small>free→paid conversion</small></label>
+            <div class="field-wrap"><input type="number" id="sign2pay" value="5" step="0.5"><span class="suf">%</span></div>
+          </div>
+
+          <div class="grp-title">投放成本 <span></span></div>
+          <div class="field">
+            <label>综合 CPC<small>blended cost per click</small></label>
+            <div class="field-wrap">$<input type="number" id="cpc" value="1.20" step="0.05"></div>
+          </div>
+          <div class="field">
+            <label>自然流量占比<small>organic share of total traffic</small></label>
+            <div class="field-wrap"><input type="number" id="organic" value="40" step="5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>固定月成本<small>内容/工具/人力/红人</small></label>
+            <div class="field-wrap">$<input type="number" id="fixed" value="8000" step="500"></div>
+          </div>
+
+          <div class="grp-title">目标 <span></span></div>
+          <div class="field">
+            <label>目标月 MRR<small>monthly recurring revenue</small></label>
+            <div class="field-wrap">$<input type="number" id="targetMRR" value="20000" step="1000"></div>
+          </div>
+          <div class="field">
+            <label>达成时间<small>months to reach target</small></label>
+            <div class="field-wrap"><input type="number" id="months" value="12" step="1"><span class="suf">月</span></div>
+          </div>
+        </div>
+
+        <!-- OUTPUTS -->
+        <div class="calc-out">
+          <div class="out-grid">
+            <div class="out">
+              <div class="lbl">LTV · 用户终身价值</div>
+              <div class="v gold" id="o-ltv">—</div>
+              <div class="sub" id="o-ltv-sub">毛利 × 平均生命周期</div>
+            </div>
+            <div class="out">
+              <div class="lbl">付费 CAC · 投放成本</div>
+              <div class="v" id="o-cac-paid">—</div>
+              <div class="sub" id="o-cac-paid-sub">不含自然</div>
+            </div>
+            <div class="out">
+              <div class="lbl">混合 CAC · blended</div>
+              <div class="v" id="o-cac">—</div>
+              <div class="sub" id="o-cac-sub">含自然摊薄</div>
+            </div>
+            <div class="out">
+              <div class="lbl">LTV / CAC</div>
+              <div class="v" id="o-ratio">—</div>
+              <div class="sub" id="o-ratio-sub">≥ 3 健康</div>
+            </div>
+            <div class="out">
+              <div class="lbl">月需付费净增</div>
+              <div class="v" id="o-net">—</div>
+              <div class="sub" id="o-net-sub">含 churn 补充</div>
+            </div>
+            <div class="out">
+              <div class="lbl">回本周期</div>
+              <div class="v" id="o-payback">—</div>
+              <div class="sub" id="o-payback-sub">CAC payback</div>
+            </div>
+            <div class="out">
+              <div class="lbl">月广告预算</div>
+              <div class="v" id="o-budget">—</div>
+              <div class="sub" id="o-budget-sub">含固定成本</div>
+            </div>
+            <div class="out">
+              <div class="lbl">12 月总投入</div>
+              <div class="v" id="o-total">—</div>
+              <div class="sub" id="o-total-sub">accumulated burn</div>
+            </div>
+          </div>
+
+          <div class="funnel">
+            <h4>月度漏斗 · 当前参数下</h4>
+            <div class="fbar"><span class="label">落地页 UV</span><span class="bar" id="bar-uv"></span><span class="v" id="v-uv">—</span></div>
+            <div class="fbar"><span class="label">注册</span><span class="bar" id="bar-sign"></span><span class="v" id="v-sign">—</span></div>
+            <div class="fbar"><span class="label">付费用户净增</span><span class="bar" id="bar-pay"></span><span class="v" id="v-pay">—</span></div>
+          </div>
+
+          <div class="verdict" id="verdict">—</div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament"><hr/><span>♄</span><hr/></div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ 06 · KOL 模拟器 ════════════════ -->
+<section class="band dim" id="kol">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 06<small>♇</small></div>
+      <div>
+        <h2 class="section-title">KOL × <em>红人合作</em>模拟器</h2>
+        <p class="section-sub">
+          玄学品类<strong>最有效的冷启动方式</strong>是借红人的信任。
+          调整三档红人的预算分配，看你这个月该签几个 micro、几个 mid、几个 mega，
+          预计能拉来多少付费用户，CAC 比纯 Meta 节省多少。<strong>所有 LTV / 转化漏斗参数继承上一段主测算器。</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="calc-shell">
+      <div class="calc-head">
+        <div class="t">KOL 组合模拟器 <small>v1 · 北美 spiritual baseline</small></div>
+        <div class="scen-tabs">
+          <button data-kol-preset="cold-start" class="active">冷启动</button>
+          <button data-kol-preset="growth">放量期</button>
+          <button data-kol-preset="brand">品牌期</button>
+        </div>
+      </div>
+
+      <div class="calc-body">
+        <!-- LEFT: 输入 -->
+        <div class="calc-inputs">
+          <div class="grp-title">总预算 <span></span></div>
+          <div class="field">
+            <label>月度 KOL 预算<small>不含 Spark Ads 二次素材</small></label>
+            <div class="field-wrap">$<input type="number" id="kol-budget" value="8000" step="500"></div>
+          </div>
+
+          <div class="grp-title">分配比例 <span style="margin-left:14px;font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:none;letter-spacing:.04em">总和需 = 100%</span></div>
+          <div class="field">
+            <label>Micro · 10K–100K<small>UGC 性价比之王</small></label>
+            <div class="field-wrap"><input type="number" id="kol-pct-micro" value="60" step="5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>Mid · 100K–1M<small>主力 ROI</small></label>
+            <div class="field-wrap"><input type="number" id="kol-pct-mid" value="30" step="5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>Mega · 1M+<small>品牌资产，非 ROI</small></label>
+            <div class="field-wrap"><input type="number" id="kol-pct-mega" value="10" step="5"><span class="suf">%</span></div>
+          </div>
+
+          <div class="grp-title">单条成本 <span></span></div>
+          <div class="field">
+            <label>Micro · $/条<small>spiritual 类 micro creator</small></label>
+            <div class="field-wrap">$<input type="number" id="kol-cost-micro" value="250" step="50"></div>
+          </div>
+          <div class="field">
+            <label>Mid · $/条<small></small></label>
+            <div class="field-wrap">$<input type="number" id="kol-cost-mid" value="1500" step="100"></div>
+          </div>
+          <div class="field">
+            <label>Mega · $/条<small></small></label>
+            <div class="field-wrap">$<input type="number" id="kol-cost-mega" value="15000" step="1000"></div>
+          </div>
+
+          <div class="grp-title">复利 · UGC 二次素材 <span></span></div>
+          <div class="field">
+            <label>授权率<small>creator 同意你买断 + 跑 Spark Ads 的比例</small></label>
+            <div class="field-wrap"><input type="number" id="kol-license" value="40" step="5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>Spark Ads 复利系数<small>授权素材跑付费比品牌素材多带量</small></label>
+            <div class="field-wrap"><input type="number" id="kol-spark" value="2.5" step="0.1"><span class="suf">×</span></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: 输出 -->
+        <div class="calc-out">
+
+          <div class="stack-bar" id="kol-stack"></div>
+
+          <div class="mix-row head">
+            <div>红人档位</div>
+            <div style="text-align:right">签约数</div>
+            <div style="text-align:right">单条曝光</div>
+            <div style="text-align:right">单条 CTR</div>
+            <div style="text-align:right">总到 LP</div>
+            <div style="text-align:right">新增付费</div>
+          </div>
+          <div class="mix-row" id="kol-row-micro">
+            <div class="ch-name" data-l="档位"><span class="dot micro-c"></span>Micro · UGC</div>
+            <div class="v" data-l="签约">—</div>
+            <div class="v" data-l="曝光">—</div>
+            <div class="v" data-l="CTR">—</div>
+            <div class="v gold" data-l="到LP">—</div>
+            <div class="v gold" data-l="付费">—</div>
+          </div>
+          <div class="mix-row" id="kol-row-mid">
+            <div class="ch-name" data-l="档位"><span class="dot mid-c"></span>Mid · KOL</div>
+            <div class="v" data-l="签约">—</div>
+            <div class="v" data-l="曝光">—</div>
+            <div class="v" data-l="CTR">—</div>
+            <div class="v gold" data-l="到LP">—</div>
+            <div class="v gold" data-l="付费">—</div>
+          </div>
+          <div class="mix-row" id="kol-row-mega">
+            <div class="ch-name" data-l="档位"><span class="dot mega-c"></span>Mega · Celebrity</div>
+            <div class="v" data-l="签约">—</div>
+            <div class="v" data-l="曝光">—</div>
+            <div class="v" data-l="CTR">—</div>
+            <div class="v gold" data-l="到LP">—</div>
+            <div class="v gold" data-l="付费">—</div>
+          </div>
+
+          <div class="mix-total">
+            <div class="out">
+              <div class="lbl">总付费净增</div>
+              <div class="v" id="kol-o-pay">—</div>
+              <div class="sub" id="kol-o-pay-sub">含 Spark Ads 复利</div>
+            </div>
+            <div class="out">
+              <div class="lbl">实际 CAC</div>
+              <div class="v" id="kol-o-cac">—</div>
+              <div class="sub" id="kol-o-cac-sub">KOL 预算 / 付费数</div>
+            </div>
+            <div class="out">
+              <div class="lbl">LTV / CAC</div>
+              <div class="v" id="kol-o-ratio">—</div>
+              <div class="sub" id="kol-o-ratio-sub">沿用主测算器 LTV</div>
+            </div>
+            <div class="out">
+              <div class="lbl">vs Meta CAC 节省</div>
+              <div class="v" id="kol-o-save">—</div>
+              <div class="sub" id="kol-o-save-sub">对比纯 Meta 投放基准</div>
+            </div>
+          </div>
+
+          <div class="verdict" id="kol-verdict">—</div>
+          <div class="lock-warn" id="kol-warn"></div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament"><hr/><span>♅</span><hr/></div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ 07 · 付费渠道分配模拟器 ════════════════ -->
+<section class="band dark" id="mix">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 07<small>♀</small></div>
+      <div>
+        <h2 class="section-title">付费渠道 <em>组合</em>模拟器</h2>
+        <p class="section-sub">
+          Meta · TikTok · Google Search · Apple Search Ads —— 四个渠道的<strong>意图、CPC、转化率截然不同</strong>。
+          调整预算分配，看每个渠道带来多少新付费、CAC 是多少、贡献多少 MRR，
+          并自动推荐<strong>"加 / 砍" 哪个渠道</strong>。
+        </p>
+      </div>
+    </div>
+
+    <div class="calc-shell">
+      <div class="calc-head">
+        <div class="t">付费渠道组合模拟器 <small>v1 · 北美 spiritual baseline</small></div>
+        <div class="scen-tabs">
+          <button data-mix-preset="early" class="active">早期</button>
+          <button data-mix-preset="balanced">均衡</button>
+          <button data-mix-preset="scale">放量</button>
+        </div>
+      </div>
+
+      <div class="calc-body">
+        <!-- LEFT INPUT -->
+        <div class="calc-inputs">
+          <div class="grp-title">总预算 <span></span></div>
+          <div class="field">
+            <label>月度付费投放预算<small>不含红人 / 内容</small></label>
+            <div class="field-wrap">$<input type="number" id="mix-budget" value="20000" step="1000"></div>
+          </div>
+
+          <div class="grp-title">渠道分配 (%)<span style="margin-left:14px;font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:none;letter-spacing:.04em">总和需 = 100%</span></div>
+          <div class="field">
+            <label><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4267B2;margin-right:8px;vertical-align:middle"></span>Meta IG/FB<small>30+ 女性主战场</small></label>
+            <div class="field-wrap"><input type="number" id="mix-pct-meta" value="35" step="5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#FE2C55;margin-right:8px;vertical-align:middle"></span>TikTok Ads<small>UGC + Spark Ads</small></label>
+            <div class="field-wrap"><input type="number" id="mix-pct-tt" value="30" step="5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#34A853;margin-right:8px;vertical-align:middle"></span>Google Search<small>高意图，转化高</small></label>
+            <div class="field-wrap"><input type="number" id="mix-pct-gg" value="20" step="5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#A2AAAD;margin-right:8px;vertical-align:middle"></span>Apple Search Ads<small>App 用户必投</small></label>
+            <div class="field-wrap"><input type="number" id="mix-pct-as" value="15" step="5"><span class="suf">%</span></div>
+          </div>
+
+          <div class="grp-title">每渠道 CPC <span></span></div>
+          <div class="field">
+            <label>Meta CPC<small>spiritual 中位</small></label>
+            <div class="field-wrap">$<input type="number" id="mix-cpc-meta" value="1.20" step="0.05"></div>
+          </div>
+          <div class="field">
+            <label>TikTok CPC<small></small></label>
+            <div class="field-wrap">$<input type="number" id="mix-cpc-tt" value="0.55" step="0.05"></div>
+          </div>
+          <div class="field">
+            <label>Google CPC<small></small></label>
+            <div class="field-wrap">$<input type="number" id="mix-cpc-gg" value="3.20" step="0.1"></div>
+          </div>
+          <div class="field">
+            <label>Apple Search CPC<small></small></label>
+            <div class="field-wrap">$<input type="number" id="mix-cpc-as" value="2.40" step="0.1"></div>
+          </div>
+
+          <div class="grp-title">每渠道 LP→注册 <span></span></div>
+          <div class="field">
+            <label>Meta<small>cold 流量平均</small></label>
+            <div class="field-wrap"><input type="number" id="mix-cr-meta" value="9" step="0.5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>TikTok<small>好奇向，质量较低</small></label>
+            <div class="field-wrap"><input type="number" id="mix-cr-tt" value="7" step="0.5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>Google<small>高意图，最高</small></label>
+            <div class="field-wrap"><input type="number" id="mix-cr-gg" value="14" step="0.5"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label>Apple Search<small>App 内直接转化</small></label>
+            <div class="field-wrap"><input type="number" id="mix-cr-as" value="12" step="0.5"><span class="suf">%</span></div>
+          </div>
+        </div>
+
+        <!-- RIGHT OUTPUT -->
+        <div class="calc-out">
+
+          <div class="stack-bar" id="mix-stack"></div>
+
+          <div class="mix-row head">
+            <div>渠道</div>
+            <div style="text-align:right">预算</div>
+            <div style="text-align:right">点击</div>
+            <div style="text-align:right">注册</div>
+            <div style="text-align:right">付费净增</div>
+            <div style="text-align:right">CAC</div>
+          </div>
+          <div class="mix-row" id="mix-row-meta">
+            <div class="ch-name" data-l="渠道"><span class="dot meta-c"></span>Meta</div>
+            <div class="v" data-l="预算">—</div>
+            <div class="v" data-l="点击">—</div>
+            <div class="v" data-l="注册">—</div>
+            <div class="v gold" data-l="付费">—</div>
+            <div class="v" data-l="CAC">—</div>
+          </div>
+          <div class="mix-row" id="mix-row-tt">
+            <div class="ch-name" data-l="渠道"><span class="dot tt-c"></span>TikTok</div>
+            <div class="v" data-l="预算">—</div>
+            <div class="v" data-l="点击">—</div>
+            <div class="v" data-l="注册">—</div>
+            <div class="v gold" data-l="付费">—</div>
+            <div class="v" data-l="CAC">—</div>
+          </div>
+          <div class="mix-row" id="mix-row-gg">
+            <div class="ch-name" data-l="渠道"><span class="dot gg-c"></span>Google Search</div>
+            <div class="v" data-l="预算">—</div>
+            <div class="v" data-l="点击">—</div>
+            <div class="v" data-l="注册">—</div>
+            <div class="v gold" data-l="付费">—</div>
+            <div class="v" data-l="CAC">—</div>
+          </div>
+          <div class="mix-row" id="mix-row-as">
+            <div class="ch-name" data-l="渠道"><span class="dot as-c"></span>Apple Search Ads</div>
+            <div class="v" data-l="预算">—</div>
+            <div class="v" data-l="点击">—</div>
+            <div class="v" data-l="注册">—</div>
+            <div class="v gold" data-l="付费">—</div>
+            <div class="v" data-l="CAC">—</div>
+          </div>
+
+          <div class="mix-total">
+            <div class="out">
+              <div class="lbl">总付费净增</div>
+              <div class="v" id="mix-o-pay">—</div>
+              <div class="sub">all channels</div>
+            </div>
+            <div class="out">
+              <div class="lbl">混合 CAC</div>
+              <div class="v" id="mix-o-cac">—</div>
+              <div class="sub">总预算 / 总付费</div>
+            </div>
+            <div class="out">
+              <div class="lbl">LTV / CAC</div>
+              <div class="v" id="mix-o-ratio">—</div>
+              <div class="sub" id="mix-o-ratio-sub">沿用主测算器 LTV</div>
+            </div>
+            <div class="out">
+              <div class="lbl">月度收入贡献</div>
+              <div class="v" id="mix-o-mrr">—</div>
+              <div class="sub">当月新增 MRR</div>
+            </div>
+          </div>
+
+          <div class="verdict" id="mix-verdict">—</div>
+          <div class="lock-warn" id="mix-warn"></div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament"><hr/><span>♂</span><hr/></div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ 08 · 90 天路线 ════════════════ -->
+<section class="band" id="roadmap">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-num">Section 08<small>☽</small></div>
+      <div>
+        <h2 class="section-title">90 天 <em>从零到 CAC 可控</em></h2>
+        <p class="section-sub">
+          没有 PMF 之前别开火 —— 第一阶段全部用来打地基。
+          每个阶段都有<strong>必须达到的指标门槛</strong>，未达成不进入下一阶段。
+        </p>
+      </div>
+    </div>
+
+    <div class="roadmap">
+      <div class="phase">
+        <div class="ph">Phase 01</div>
+        <h3>地基</h3>
+        <div class="days">Day 01 – 30 · 不投放</div>
+        <ul>
+          <li>20 场用户访谈，找到 1 个细分人群（如：失恋后的 25-35 女）</li>
+          <li>LP 重做（本地化设计 + 北美 design partner）</li>
+          <li>SEO 长尾词库 200+（Ahrefs + AnswerThePublic）</li>
+          <li>GEO 资产：5 篇 cornerstone + JSON-LD + Reddit 答题</li>
+          <li>装好 GA4 / Mixpanel / Stripe 归因</li>
+          <li>合规：Privacy Policy / Terms / 心理健康声明</li>
+          <li><strong>门槛</strong>：D7 自然留存 ≥ 20% 才能进入 Phase 02</li>
+        </ul>
+        <div class="budget">月预算 · <b>$3,000</b></div>
+      </div>
+
+      <div class="phase">
+        <div class="ph">Phase 02</div>
+        <h3>找渠道</h3>
+        <div class="days">Day 31 – 60 · 小预算实验</div>
+        <ul>
+          <li>3 个渠道平行测试：TikTok UGC / Meta IG / Apple Search Ads</li>
+          <li>每个渠道日预算 $50–100，3 周内做到 50+ 转化</li>
+          <li>5 位 micro creator 签约（$200/条）</li>
+          <li>开始 email 自动化（welcome / abandoned / re-engage）</li>
+          <li>Reddit / Discord 社区每周 5 个答案</li>
+          <li>App 上线，做完 ASO 词包</li>
+          <li><strong>门槛</strong>：找到 1 个渠道 LTV/CAC ≥ 2.5 才能放量</li>
+        </ul>
+        <div class="budget">月预算 · <b>$10,000</b></div>
+      </div>
+
+      <div class="phase">
+        <div class="ph">Phase 03</div>
+        <h3>放量</h3>
+        <div class="days">Day 61 – 90 · 押注获胜渠道</div>
+        <ul>
+          <li>把 70% 预算压在 Phase 02 跑通的渠道</li>
+          <li>UGC 引擎：每月 30+ 条原生素材，做 Spark Ads</li>
+          <li>红人计划升级到 15–25 位 mid-tier 月签</li>
+          <li>GEO 进阶：发布行业报告/数据 → Wikipedia / 媒体引用</li>
+          <li>开启推荐返利（双向 $5 / 30% 收入分成）</li>
+          <li>第一次大促（春分 / 满月 / 12 星座 birthday campaign）</li>
+          <li><strong>门槛</strong>：blended CAC payback &lt; 6 个月，进入持续放量</li>
+        </ul>
+        <div class="budget">月预算 · <b>$25,000+</b></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="row">
+    <div class="big">As <em>above</em>,<br/>so <em>below.</em></div>
+    <div class="note">
+      本手册基于公开来源整理（App Store, Sensor Tower, Meta/Google 公开 benchmark, Reddit / Twitter 公开案例）。
+      所有数据为同类品类的<strong>区间参考</strong>，不构成具体投资建议。
+      建议先用测算器测出极限边界，再用 Phase 01 的小预算去校准你自己的真实参数。
+    </div>
+  </div>
+  <div class="row" style="margin-top:48px;border-top:1px solid var(--rule-2);padding-top:24px">
+    <div>Mystic Atlas · v1.0 · 2026</div>
+    <div>made for tomvitalbridge · 玄学疗愈 · 北美增长</div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CALCULATOR LOGIC
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+  // ---- 3 场景预设（覆盖原始输入 + 增长系数）----
+  const scenarios = {
+    conservative: {
+      label: '保守',
+      cpc: 1.80,       // 不会议价的小团队 + 高安全词
+      lp2sign: 7,
+      sign2pay: 3,
+      churn: 10,
+      organic: 25,
+      fixed: 6000,
+      targetMRR: 10000,
+      months: 12,
+      verdict: '保守模型用真实新手 CAC 假设。如果这个模型都能跑通 LTV/CAC ≥ 2，你的生意基本不会死。'
+    },
+    base: {
+      label: '基准',
+      cpc: 1.20,       // 中位数 spiritual 类
+      lp2sign: 10,
+      sign2pay: 5,
+      churn: 8,
+      organic: 40,
+      fixed: 8000,
+      targetMRR: 20000,
+      months: 12,
+      verdict: '基准模型 = 一个有北美增长经验团队 6 个月后能跑出的状态。多数玩家应以此为目标。'
+    },
+    aggressive: {
+      label: '激进',
+      cpc: 0.85,       // 优秀的 creator UGC + 强 ASO
+      lp2sign: 15,
+      sign2pay: 7,
+      churn: 6,
+      organic: 60,
+      fixed: 12000,
+      targetMRR: 50000,
+      months: 12,
+      verdict: '激进模型对应 Cal AI / Co-Star 等头部级别。能跑到此意味着 product–channel fit 已找到。'
+    }
+  };
+
+  const ids = ['price','margin','churn','lp2sign','sign2pay','cpc','organic','fixed','targetMRR','months'];
+  const $ = id => document.getElementById(id);
+
+  function fmtMoney(n){
+    if (!isFinite(n)) return '—';
+    if (Math.abs(n) >= 1e6) return '$'+(n/1e6).toFixed(2)+'M';
+    if (Math.abs(n) >= 1000) return '$'+(n/1000).toFixed(1)+'K';
+    return '$'+Math.round(n).toLocaleString();
+  }
+  function fmtNum(n){
+    if (!isFinite(n)) return '—';
+    return Math.round(n).toLocaleString();
+  }
+
+  function recompute(){
+    const price     = parseFloat($('price').value) || 0;
+    const margin    = (parseFloat($('margin').value) || 0)/100;
+    const churn     = (parseFloat($('churn').value) || 0)/100;
+    const lp2sign   = (parseFloat($('lp2sign').value) || 0)/100;
+    const sign2pay  = (parseFloat($('sign2pay').value) || 0)/100;
+    const cpc       = parseFloat($('cpc').value) || 0;
+    const organic   = (parseFloat($('organic').value) || 0)/100;
+    const fixed     = parseFloat($('fixed').value) || 0;
+    const targetMRR = parseFloat($('targetMRR').value) || 0;
+    const months    = parseFloat($('months').value) || 12;
+
+    // ---- 核心数学 ----
+    // 平均订阅生命周期 (月) = 1 / churn
+    const avgLife = churn > 0 ? 1/churn : 24;
+    // LTV = 月收入 × 毛利 × 生命周期
+    const ltv = price * margin * avgLife;
+
+    // 付费 CAC：把一个付费用户拉来的广告成本
+    // = 需要 CPC × 1 / (lp2sign × sign2pay)
+    const cacPaid = (lp2sign * sign2pay > 0) ? cpc / (lp2sign * sign2pay) : Infinity;
+
+    // 混合 CAC：自然部分按 0 成本摊薄
+    const cacBlended = cacPaid * (1 - organic);
+
+    // LTV/CAC
+    const ratio = cacBlended > 0 ? ltv / cacBlended : Infinity;
+
+    // 目标付费用户数 = MRR / price
+    const targetSubs = price > 0 ? targetMRR / price : 0;
+
+    // 月需净增 = 目标用户数 / 达成月份 + churn 补充（按到达态计）
+    const monthlyNet = Math.ceil(targetSubs / months + targetSubs * churn);
+
+    // 月广告预算 = 月需净增 × 混合CAC + 固定成本
+    const monthlyAdSpend = monthlyNet * cacBlended;
+    const monthlyBudget = monthlyAdSpend + fixed;
+
+    // 月度漏斗 (从付费倒推)
+    const monthlyPay = monthlyNet;
+    const monthlySign = sign2pay > 0 ? monthlyPay / sign2pay : 0;
+    const monthlyUV   = lp2sign > 0 ? monthlySign / lp2sign : 0;
+    // 自然 vs 付费 UV
+    const paidUV = monthlyUV * (1 - organic);
+
+    // 回本周期 (月) = CAC / (月毛利)
+    const monthlyGrossPerUser = price * margin;
+    const payback = monthlyGrossPerUser > 0 ? cacBlended / monthlyGrossPerUser : Infinity;
+
+    // 12 月总预算
+    const totalBurn = monthlyBudget * months;
+
+    // ---- 渲染数字 ----
+    $('o-ltv').textContent      = fmtMoney(ltv);
+    $('o-ltv-sub').textContent  = `生命周期 ${avgLife.toFixed(1)} 月 · 毛利 ${(margin*100).toFixed(0)}%`;
+
+    $('o-cac-paid').textContent = fmtMoney(cacPaid);
+    $('o-cac-paid-sub').textContent = `CPC $${cpc.toFixed(2)} · 漏斗 ${(lp2sign*sign2pay*100).toFixed(2)}%`;
+
+    $('o-cac').textContent       = fmtMoney(cacBlended);
+    $('o-cac-sub').textContent   = `自然摊薄 ${(organic*100).toFixed(0)}%`;
+
+    $('o-ratio').textContent     = isFinite(ratio) ? ratio.toFixed(2)+'x' : '—';
+    // 上色
+    const ratioEl = $('o-ratio');
+    ratioEl.classList.remove('green','red','gold');
+    if (ratio >= 3) ratioEl.classList.add('green');
+    else if (ratio >= 1.5) ratioEl.classList.add('gold');
+    else ratioEl.classList.add('red');
+    $('o-ratio-sub').textContent = ratio >= 3 ? '健康' : (ratio >= 1.5 ? '边缘 · 需优化漏斗' : '亏损模型');
+
+    $('o-net').textContent      = fmtNum(monthlyNet);
+    $('o-net-sub').textContent  = `目标 ${fmtNum(targetSubs)} 付费用户 · ${months} 月达成`;
+
+    $('o-payback').textContent  = isFinite(payback) ? payback.toFixed(1)+' 月' : '—';
+    $('o-payback-sub').textContent = payback <= 6 ? '快速回本' : (payback <= 12 ? '可接受' : '过慢 · 现金流压力');
+
+    $('o-budget').textContent   = fmtMoney(monthlyBudget);
+    $('o-budget-sub').textContent = `广告 ${fmtMoney(monthlyAdSpend)} + 固定 ${fmtMoney(fixed)}`;
+
+    $('o-total').textContent    = fmtMoney(totalBurn);
+    $('o-total-sub').textContent = `${months} 个月累计`;
+
+    // 漏斗条
+    const maxUV = Math.max(monthlyUV, 1);
+    $('bar-uv').style.width   = '100%';
+    $('bar-sign').style.width = (monthlySign/maxUV*100).toFixed(2)+'%';
+    $('bar-pay').style.width  = (monthlyPay/maxUV*100).toFixed(2)+'%';
+    $('v-uv').textContent     = fmtNum(monthlyUV);
+    $('v-sign').textContent   = fmtNum(monthlySign);
+    $('v-pay').textContent    = fmtNum(monthlyPay);
+
+    // ---- 结论 ----
+    const v = $('verdict');
+    v.classList.remove('bad','good');
+    let txt = '';
+    if (!isFinite(ratio) || ratio < 1) {
+      v.classList.add('bad');
+      txt = `<b>这是个亏损模型。</b>每带一个付费用户需要 ${fmtMoney(cacBlended)}，但他只值 ${fmtMoney(ltv)}。每多投一块都在烧钱 —— 必须先优化漏斗 / 提价 / 降 churn / 提高自然占比中的至少 2 项。`;
+    } else if (ratio < 1.5) {
+      v.classList.add('bad');
+      txt = `<b>边缘亏损。</b> LTV/CAC = ${ratio.toFixed(2)}x，意味着你 ${payback.toFixed(1)} 个月才能回本，而 spiritual 类平均流失周期只有 ${avgLife.toFixed(1)} 个月。每月 ${fmtMoney(monthlyBudget)} 投入会持续放大损失，先把 D7 留存做起来再放量。`;
+    } else if (ratio < 3) {
+      txt = `<b>可以小步快跑。</b> LTV/CAC = ${ratio.toFixed(2)}x，模型勉强可行但还没到健康线。建议月预算控制在 ${fmtMoney(monthlyBudget*0.5)} 以内，把资源压在<strong>提升自然占比 (现 ${(organic*100).toFixed(0)}%) </strong>和<strong>降低 churn (现 ${(churn*100).toFixed(0)}%)</strong>上 —— 这两个对 CAC 的杠杆比降 CPC 大 3–5 倍。`;
+    } else if (ratio < 5) {
+      v.classList.add('good');
+      txt = `<b>健康。</b> LTV/CAC = ${ratio.toFixed(2)}x，回本周期 ${payback.toFixed(1)} 个月。可以按当前预算 ${fmtMoney(monthlyBudget)}/月放量。下一个优化点是把自然占比从 ${(organic*100).toFixed(0)}% 推到 60%+，让边际 CAC 趋零。`;
+    } else {
+      v.classList.add('good');
+      txt = `<b>极好。</b> LTV/CAC = ${ratio.toFixed(2)}x —— 这已经是 Co-Star 级别的单位经济学。瓶颈不在 CAC 而在<strong>规模上限</strong>：把月预算提到 ${fmtMoney(monthlyBudget*2)}+，并且开始为 12 月后的"渠道天花板"做准备（多语言 / 新地区 / 新品类拓展）。`;
+    }
+    v.innerHTML = txt;
+  }
+
+  // 输入监听
+  ids.forEach(id => $(id).addEventListener('input', recompute));
+
+  // 场景按钮
+  document.querySelectorAll('.scen-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.scen-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const s = scenarios[btn.dataset.scen];
+      $('cpc').value      = s.cpc;
+      $('lp2sign').value  = s.lp2sign;
+      $('sign2pay').value = s.sign2pay;
+      $('churn').value    = s.churn;
+      $('organic').value  = s.organic;
+      $('fixed').value    = s.fixed;
+      $('targetMRR').value= s.targetMRR;
+      $('months').value   = s.months;
+      recompute();
+    });
+  });
+
+  recompute();
+
+
+/* ════════════════════════════════════════════════════════════
+   KOL · 红人组合模拟器
+   ════════════════════════════════════════════════════════════ */
+const KOL_BASE = {
+  micro: { reach: 15000,  ctr: 0.018,  label: 'Micro'  },
+  mid:   { reach: 100000, ctr: 0.010,  label: 'Mid'    },
+  mega:  { reach: 800000, ctr: 0.0035, label: 'Mega'   },
+};
+const KOL_PRESETS = {
+  'cold-start': { budget: 5000,  micro:70, mid:25, mega:5,  license:30, spark:2.0 },
+  'growth':     { budget: 15000, micro:50, mid:35, mega:15, license:45, spark:2.5 },
+  'brand':      { budget: 40000, micro:30, mid:30, mega:40, license:50, spark:3.0 },
+};
+
+function getMain(){
+  const price    = parseFloat($('price').value)    || 0;
+  const margin   = (parseFloat($('margin').value)   || 0) / 100;
+  const churn    = (parseFloat($('churn').value)    || 0) / 100;
+  const lp2sign  = (parseFloat($('lp2sign').value)  || 0) / 100;
+  const sign2pay = (parseFloat($('sign2pay').value) || 0) / 100;
+  const avgLife  = churn > 0 ? 1/churn : 24;
+  const ltv      = price * margin * avgLife;
+  return { price, margin, churn, lp2sign, sign2pay, ltv };
+}
+
+function kolRecompute(){
+  const m   = getMain();
+  const tot = parseFloat($('kol-budget').value) || 0;
+  const pctM = parseFloat($('kol-pct-micro').value) || 0;
+  const pctD = parseFloat($('kol-pct-mid').value)   || 0;
+  const pctG = parseFloat($('kol-pct-mega').value)  || 0;
+  const cM  = parseFloat($('kol-cost-micro').value) || 1;
+  const cD  = parseFloat($('kol-cost-mid').value)   || 1;
+  const cG  = parseFloat($('kol-cost-mega').value)  || 1;
+  const lic = (parseFloat($('kol-license').value)   || 0)/100;
+  const spk = parseFloat($('kol-spark').value) || 1;
+
+  const pctTotal = pctM + pctD + pctG;
+  const warn = document.getElementById('kol-warn');
+  warn.textContent = pctTotal === 100 ? '' : `⚠ 分配总和 = ${pctTotal}%，建议归一到 100%`;
+
+  const tiers = {
+    micro: { budget: tot*pctM/100, cost: cM, ...KOL_BASE.micro },
+    mid:   { budget: tot*pctD/100, cost: cD, ...KOL_BASE.mid   },
+    mega:  { budget: tot*pctG/100, cost: cG, ...KOL_BASE.mega  },
+  };
+
+  let totalPay = 0, totalLP = 0, totalReach = 0;
+  for (const k of ['micro','mid','mega']) {
+    const t = tiers[k];
+    t.creators = Math.floor(t.budget / t.cost);
+    t.reachAll = t.creators * t.reach;
+    t.toLP     = t.reachAll * t.ctr;
+    t.signups  = t.toLP * m.lp2sign;
+    t.pay      = t.signups * m.sign2pay;
+    totalPay   += t.pay;
+    totalLP    += t.toLP;
+    totalReach += t.reachAll;
+
+    // render row
+    const row = document.getElementById(`kol-row-${k}`);
+    const cells = row.querySelectorAll('.v');
+    cells[0].textContent = fmtNum(t.creators);
+    cells[1].textContent = fmtNum(t.reach);
+    cells[2].textContent = (t.ctr*100).toFixed(2)+'%';
+    cells[3].textContent = fmtNum(t.toLP);
+    cells[4].textContent = fmtNum(t.pay);
+  }
+
+  // Spark Ads 复利系数：授权率 × (spark-1) 的额外乘数
+  const sparkFactor = 1 + (lic * (spk - 1));
+  const totalPayWithSpark = totalPay * sparkFactor;
+
+  // Stack bar
+  const stack = document.getElementById('kol-stack');
+  stack.innerHTML = '';
+  const colors = {micro: '#6f8a72', mid: '#c89642', mega: '#8a3838'};
+  ['micro','mid','mega'].forEach(k => {
+    const flex = tiers[k].budget;
+    if (flex <= 0) return;
+    const div = document.createElement('div');
+    div.style.flex = flex;
+    div.style.background = colors[k];
+    div.textContent = `${KOL_BASE[k].label} · $${(flex/1000).toFixed(1)}K`;
+    stack.appendChild(div);
+  });
+
+  // CAC + ratio
+  const cac = totalPayWithSpark > 0 ? tot / totalPayWithSpark : Infinity;
+  const ratio = cac > 0 ? m.ltv / cac : 0;
+
+  // Meta baseline CAC: $1.20 CPC / 9% LP→sign / sign2pay
+  const metaBase = 1.20 / 0.09 / m.sign2pay;
+  const savePct = metaBase > 0 ? (metaBase - cac) / metaBase * 100 : 0;
+
+  $('kol-o-pay').textContent     = fmtNum(totalPayWithSpark);
+  $('kol-o-pay-sub').textContent = `基础 ${fmtNum(totalPay)} × Spark 复利 ${sparkFactor.toFixed(2)}×`;
+  $('kol-o-cac').textContent     = fmtMoney(cac);
+  $('kol-o-cac-sub').textContent = `${fmtNum(totalReach)} 曝光 → ${fmtNum(totalLP)} LP`;
+  $('kol-o-ratio').textContent   = isFinite(ratio) ? ratio.toFixed(2)+'x' : '—';
+  const rEl = $('kol-o-ratio'); rEl.classList.remove('gold','green','red');
+  if (ratio >= 3) rEl.classList.add('green');
+  else if (ratio >= 1.5) rEl.classList.add('gold');
+  else rEl.classList.add('red');
+  $('kol-o-ratio-sub').textContent = `LTV = ${fmtMoney(m.ltv)}`;
+
+  $('kol-o-save').textContent     = (savePct>=0 ? '+' : '') + savePct.toFixed(0) + '%';
+  $('kol-o-save').classList.remove('green','red','gold');
+  if (savePct >= 30) $('kol-o-save').classList.add('green');
+  else if (savePct >= 0) $('kol-o-save').classList.add('gold');
+  else $('kol-o-save').classList.add('red');
+  $('kol-o-save-sub').textContent = `Meta baseline CAC ${fmtMoney(metaBase)}`;
+
+  // Verdict
+  const v = $('kol-verdict');
+  v.classList.remove('bad','good');
+  let txt = '';
+  if (totalPayWithSpark < 1) {
+    v.classList.add('bad');
+    txt = `<b>预算太小或漏斗太差。</b> 当前 KOL 月预算 ${fmtMoney(tot)} 拉不出 1 个付费用户。先回主测算器优化 LP→注册 / 注册→付费，再来组合 KOL。`;
+  } else if (ratio < 1) {
+    v.classList.add('bad');
+    txt = `<b>组合亏损。</b> KOL CAC ${fmtMoney(cac)} > LTV ${fmtMoney(m.ltv)}。建议：把 Mega 比例砍到 0%（Mega 是品牌投入，不是 ROI 渠道），把预算压到 Micro × Mid，并谈下来 30% 的单价。`;
+  } else if (ratio < 3) {
+    txt = `<b>勉强可行。</b> LTV/CAC = ${ratio.toFixed(2)}x，比纯 Meta 节省 ${savePct.toFixed(0)}%。核心杠杆在<strong>授权率</strong>（现 ${(lic*100).toFixed(0)}%）—— 每提高 10pp，整组 ROI 拉升约 ${(spk*0.1*100).toFixed(0)}%。`;
+  } else {
+    v.classList.add('good');
+    txt = `<b>KOL 是这个产品的最佳渠道。</b> LTV/CAC = ${ratio.toFixed(2)}x，比纯 Meta 节省 ${savePct.toFixed(0)}%。建议：把月 KOL 预算从 ${fmtMoney(tot)} 拉到 ${fmtMoney(tot*2)}，并签长期月签 micro creator 锁定单价。`;
+  }
+  v.innerHTML = txt;
+}
+
+// KOL inputs listeners
+['kol-budget','kol-pct-micro','kol-pct-mid','kol-pct-mega','kol-cost-micro','kol-cost-mid','kol-cost-mega','kol-license','kol-spark']
+  .forEach(id => document.getElementById(id).addEventListener('input', kolRecompute));
+
+// KOL preset tabs
+document.querySelectorAll('button[data-kol-preset]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('button[data-kol-preset]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const p = KOL_PRESETS[b.dataset.kolPreset];
+    $('kol-budget').value     = p.budget;
+    $('kol-pct-micro').value  = p.micro;
+    $('kol-pct-mid').value    = p.mid;
+    $('kol-pct-mega').value   = p.mega;
+    $('kol-license').value    = p.license;
+    $('kol-spark').value      = p.spark;
+    kolRecompute();
+  });
+});
+
+
+/* ════════════════════════════════════════════════════════════
+   MIX · 付费渠道组合模拟器
+   ════════════════════════════════════════════════════════════ */
+const MIX_CHANNELS = ['meta','tt','gg','as'];
+const MIX_LABEL = { meta:'Meta', tt:'TikTok', gg:'Google', as:'Apple Search' };
+const MIX_COLOR = { meta:'#4267B2', tt:'#FE2C55', gg:'#34A853', as:'#A2AAAD' };
+const MIX_PRESETS = {
+  'early':    { budget:8000,  meta:25, tt:50, gg:15, as:10 },
+  'balanced': { budget:20000, meta:35, tt:30, gg:20, as:15 },
+  'scale':    { budget:50000, meta:30, tt:25, gg:30, as:15 },
+};
+
+function mixRecompute(){
+  const m   = getMain();
+  const tot = parseFloat($('mix-budget').value) || 0;
+
+  const data = {};
+  let pctSum = 0;
+  for (const c of MIX_CHANNELS) {
+    const pct = parseFloat($(`mix-pct-${c}`).value) || 0;
+    const cpc = parseFloat($(`mix-cpc-${c}`).value) || 0;
+    const cr  = (parseFloat($(`mix-cr-${c}`).value)  || 0) / 100;
+    const budget  = tot * pct / 100;
+    const clicks  = cpc > 0 ? budget / cpc : 0;
+    const signups = clicks * cr;
+    const pay     = signups * m.sign2pay;
+    const cac     = pay > 0 ? budget / pay : Infinity;
+    data[c] = { pct, cpc, cr, budget, clicks, signups, pay, cac };
+    pctSum += pct;
+  }
+
+  document.getElementById('mix-warn').textContent =
+    pctSum === 100 ? '' : `⚠ 渠道总和 = ${pctSum}%，建议归一到 100%`;
+
+  // Stack bar
+  const stack = document.getElementById('mix-stack');
+  stack.innerHTML = '';
+  for (const c of MIX_CHANNELS) {
+    if (data[c].budget <= 0) continue;
+    const div = document.createElement('div');
+    div.style.flex = data[c].budget;
+    div.style.background = MIX_COLOR[c];
+    div.style.color = (c==='gg' || c==='meta' || c==='tt') ? '#fbf3df' : '#0e0a1e';
+    div.textContent = `${MIX_LABEL[c]} · $${(data[c].budget/1000).toFixed(1)}K`;
+    stack.appendChild(div);
+  }
+
+  // Rows
+  let totalPay = 0;
+  let bestRatio = -Infinity, bestC = null, worstRatio = Infinity, worstC = null;
+  for (const c of MIX_CHANNELS) {
+    const d = data[c];
+    const row = document.getElementById(`mix-row-${c}`);
+    const cells = row.querySelectorAll('.v');
+    cells[0].textContent = fmtMoney(d.budget);
+    cells[1].textContent = fmtNum(d.clicks);
+    cells[2].textContent = fmtNum(d.signups);
+    cells[3].textContent = fmtNum(d.pay);
+    cells[4].textContent = isFinite(d.cac) ? fmtMoney(d.cac) : '—';
+    // Color CAC cell
+    const cacCell = cells[4];
+    cacCell.classList.remove('green','gold','red');
+    const ch_ratio = d.cac > 0 ? m.ltv / d.cac : 0;
+    if (ch_ratio >= 3) cacCell.classList.add('green');
+    else if (ch_ratio >= 1.5) cacCell.classList.add('gold');
+    else cacCell.classList.add('red');
+
+    if (d.pay > 0) {
+      totalPay += d.pay;
+      if (ch_ratio > bestRatio) { bestRatio = ch_ratio; bestC = c; }
+      if (ch_ratio < worstRatio) { worstRatio = ch_ratio; worstC = c; }
+    }
+  }
+
+  const mixCAC = totalPay > 0 ? tot / totalPay : Infinity;
+  const mixRatio = mixCAC > 0 ? m.ltv / mixCAC : 0;
+  const newMRR = totalPay * m.price;
+
+  $('mix-o-pay').textContent = fmtNum(totalPay);
+  $('mix-o-cac').textContent = fmtMoney(mixCAC);
+  $('mix-o-ratio').textContent = isFinite(mixRatio) ? mixRatio.toFixed(2)+'x' : '—';
+  const mr = $('mix-o-ratio'); mr.classList.remove('green','gold','red');
+  if (mixRatio >= 3) mr.classList.add('green');
+  else if (mixRatio >= 1.5) mr.classList.add('gold');
+  else mr.classList.add('red');
+  $('mix-o-ratio-sub').textContent = `LTV = ${fmtMoney(m.ltv)}`;
+  $('mix-o-mrr').textContent = fmtMoney(newMRR);
+
+  // Verdict
+  const v = $('mix-verdict');
+  v.classList.remove('bad','good');
+  let txt = '';
+  if (totalPay < 1) {
+    v.classList.add('bad');
+    txt = `<b>预算 / 漏斗不足以产生付费用户。</b> 先用主测算器把单位经济跑通，再决定怎么分预算。`;
+  } else if (mixRatio < 1) {
+    v.classList.add('bad');
+    const moveTo = bestC || 'meta';
+    txt = `<b>混合 CAC ${fmtMoney(mixCAC)} > LTV ${fmtMoney(m.ltv)}。</b> 即使在最佳渠道 <b>${MIX_LABEL[bestC]}</b> 上 LTV/CAC 也只有 ${bestRatio.toFixed(2)}x。建议：先停掉付费投放，回去优化漏斗（LP→注册）+ 留存（churn），再回来。`;
+  } else if (mixRatio < 3) {
+    txt = `<b>勉强可行。</b> 当前混合 LTV/CAC = ${mixRatio.toFixed(2)}x。建议：把 <b>${MIX_LABEL[worstC]}</b>（${worstRatio.toFixed(2)}x）的预算砍 50%，转移到 <b>${MIX_LABEL[bestC]}</b>（${bestRatio.toFixed(2)}x）。`;
+  } else {
+    v.classList.add('good');
+    txt = `<b>健康。</b> 混合 LTV/CAC = ${mixRatio.toFixed(2)}x。最佳渠道是 <b>${MIX_LABEL[bestC]}</b>（${bestRatio.toFixed(2)}x），可考虑把它的预算占比再加 10–15pp。<b>${MIX_LABEL[worstC]}</b> 是相对差的（${worstRatio.toFixed(2)}x）但不必砍 —— 它的多样化价值在归因之外。`;
+  }
+  v.innerHTML = txt;
+}
+
+// MIX listeners
+const mixInputs = ['mix-budget'];
+for (const c of MIX_CHANNELS) {
+  mixInputs.push(`mix-pct-${c}`, `mix-cpc-${c}`, `mix-cr-${c}`);
+}
+mixInputs.forEach(id => document.getElementById(id).addEventListener('input', mixRecompute));
+
+// MIX presets
+document.querySelectorAll('button[data-mix-preset]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('button[data-mix-preset]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const p = MIX_PRESETS[b.dataset.mixPreset];
+    $('mix-budget').value = p.budget;
+    for (const c of MIX_CHANNELS) {
+      $(`mix-pct-${c}`).value = p[c];
+    }
+    mixRecompute();
+  });
+});
+
+// Main calc 输入变化时联动新模拟器（直接挂载，避免重写 recompute）
+['price','margin','churn','lp2sign','sign2pay'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    kolRecompute();
+    mixRecompute();
+  });
+});
+
+// Main calc 场景按钮切换后也要联动（main 的 click handler 已在前面绑定，
+// 用 setTimeout 0 等它跑完再触发 kol/mix）
+document.querySelectorAll('button[data-scen]').forEach(b => {
+  b.addEventListener('click', () => setTimeout(() => { kolRecompute(); mixRecompute(); }, 0));
+});
+
+// 初始化
+kolRecompute();
+mixRecompute();
+</script>
+
+</body>
+</html>
